@@ -1,5 +1,4 @@
-# eksctl-cluster.yml (Corregido)
-
+# eksctl-cluster.yml (v2)
 # La API de eksctl para la configuración del clúster.
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
@@ -11,7 +10,6 @@ metadata:
   version: "1.33"
 
 # --- Configuración de los Nodos Trabajadores (Managed Node Groups) ---
-# Los nodos son las instancias EC2 donde se ejecutarán los pods.
 managedNodeGroups:
   - name: unir-worker-nodes # Nombre del grupo de nodos
     labels: { role: workers }
