@@ -1,0 +1,5 @@
+# eks/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: unir-dev

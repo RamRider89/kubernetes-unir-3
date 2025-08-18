@@ -1,0 +1,47 @@
+# eks/authors.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: authors-app-deployment
+  namespace: unir-dev
+spec:
+  replicas: 2 # Requisito de la actividad: al menos 2 réplicas
+  selector:
+    matchLabels:
+      app: authors-app
+  template:
+    metadata:
+      labels:
+        app: authors-app
+    spec:
+      containers:
+      - name: authors-app
+        image: ramrider89/unir-authors-service:latest
+        env:
+        - name: DB_HOST
+          value: "mysql-db-service" # Conexión a la BD
+        - name: DB_USER
+          value: "app_user"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-app-password
+        - name: DB_NAME
+          value: "unir_db"
+        ports:
+        - containerPort: 3000 # El puerto del servicio en Python
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authors-app-service
+  namespace: unir-dev
+spec:
+  selector:
+    app: authors-app
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP # Solo accesible desde dentro del clúster

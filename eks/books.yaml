@@ -1,0 +1,47 @@
+# eks/books.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: books-app-deployment
+  namespace: unir-dev
+spec:
+  replicas: 2 # Requisito de la actividad: al menos 2 réplicas
+  selector:
+    matchLabels:
+      app: books-app
+  template:
+    metadata:
+      labels:
+        app: books-app
+    spec:
+      containers:
+      - name: books-app
+        image: ramrider89/unir-books-service:latest
+        env:
+        - name: DB_HOST
+          value: "mysql-db-service"
+        - name: DB_USER
+          value: "app_user"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-app-password
+        - name: DB_NAME
+          value: "unir_db"
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: books-app-service
+  namespace: unir-dev
+spec:
+  selector:
+    app: books-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+  type: LoadBalancer # Requisito de la actividad: publicación en internet
