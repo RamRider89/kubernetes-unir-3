@@ -1,5 +1,8 @@
 # kubernetes-unir-3
 
+# Estructura del Proyecto
+El proyecto está organizado en un directorio raíz que contiene todos los archivos de configuración necesarios para el despliegue en Kubernetes.
+
 # Contenido:
 - eksctl-cluster.yml
 - eks/authors.yaml 
@@ -8,44 +11,34 @@
 - eks/mysql.yaml 
 - eks/namespace.yaml
 
-# eksctl-cluster.yml (Corregido)
+# eksctl-cluster.yml V2
 
-# La API de eksctl para la configuración del clúster.
-apiVersion: eksctl.io/v1alpha5
-kind: ClusterConfig
+# Requisitos Previos
+Para poder desplegar este proyecto, asegúrate de tener instalado y configurado lo siguiente:
 
-# --- Configuración del Clúster ---
-metadata:
-  name: unir-mean-cluster
-  region: us-west-1
-  version: "1.33"
+[] AWS CLI: Configurarlo con las credenciales de un usuario o rol de IAM que tenga permisos de administrador para crear clústeres de EKS.
+[] eksctl: Herramienta para crear y gestionar clústeres de EKS.
+[] kubectl: Herramienta para interactuar con el clúster de Kubernetes.
+[] Docker: Para la gestión de imágenes y contenedores.
+[]  Imágenes Docker Publicadas: Las imágenes 
+- ramrider89/unir-database-mysql:latest, 
+- ramrider89/unir-authors-service:latest y 
+- ramrider89/unir-books-service:latest deben estar publicadas en Docker Hub.
 
-# --- Configuración de los Nodos Trabajadores (Managed Node Groups) ---
-# Los nodos son las instancias EC2 donde se ejecutarán los pods.
-managedNodeGroups:
-  - name: unir-worker-nodes # Nombre del grupo de nodos
-    labels: { role: workers }
-    instanceType: t3.medium # Tipo de instancia EC2
-    desiredCapacity: 3 # Número de nodos deseados
-    minSize: 3 # Número mínimo de nodos
-    maxSize: 6 # Número máximo de nodos
-    privateNetworking: true
-    iam:
-      withAddonPolicies:
-        imageBuilder: true
-    # Se ha eliminado el bloque 'iam' ya que no es compatible con 'managedNodeGroups'.
-    # eksctl se encarga de crear el rol de IAM para el grupo de nodos administrado.
 
 # COMANDOS
-## creacion del cluster
-eksctl create cluster -f eksctl-cluster.yml
-kubectl config get-clusters
-kubectl config get-contexts
-kubectl get svc
+## Creacion del cluster
+- eksctl create cluster -f eksctl-cluster.yml
+- kubectl config get-clusters
+- kubectl config get-contexts
+- kubectl get svc
 
-## despliegue de aplicacion
-kubectl apply -f eks/namespace.yaml
-kubectl apply -f eks/
+## Despliegue de aplicacion
+- kubectl apply -f eks/namespace.yaml
+- kubectl apply -f eks/
 
-## verificacion
+## Verificacion
 kubectl get pods -n unir-dev
+
+## Eliminar el cluster
+eksctl delete cluster -f eksctl-cluster.yml --wait
