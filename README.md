@@ -38,7 +38,7 @@ Para poder desplegar este proyecto, asegúrate de tener instalado y configurado 
 - kubectl apply -f eks/
 
 ## Verificacion
-kubectl get pods -n unir-dev
+- kubectl get pods -n unir-dev
 
 ## Eliminar el cluster
-eksctl delete cluster -f eksctl-cluster.yml --wait
+- eksctl delete cluster -f eksctl-cluster.yml --wait
