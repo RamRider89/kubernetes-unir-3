@@ -16,11 +16,11 @@ El proyecto está organizado en un directorio raíz que contiene todos los archi
 # Requisitos Previos
 Para poder desplegar este proyecto, asegúrate de tener instalado y configurado lo siguiente:
 
-[] AWS CLI: Configurarlo con las credenciales de un usuario o rol de IAM que tenga permisos de administrador para crear clústeres de EKS.
-[] eksctl: Herramienta para crear y gestionar clústeres de EKS.
-[] kubectl: Herramienta para interactuar con el clúster de Kubernetes.
-[] Docker: Para la gestión de imágenes y contenedores.
-[]  Imágenes Docker Publicadas: Las imágenes 
+[x] AWS CLI: Configurarlo con las credenciales de un usuario o rol de IAM que tenga permisos de administrador para crear clústeres de EKS.
+[x] eksctl: Herramienta para crear y gestionar clústeres de EKS.
+[x] kubectl: Herramienta para interactuar con el clúster de Kubernetes.
+[x] Docker: Para la gestión de imágenes y contenedores.
+[x]  Imágenes Docker Publicadas: Las imágenes 
 - ramrider89/unir-database-mysql:latest, 
 - ramrider89/unir-authors-service:latest y 
 - ramrider89/unir-books-service:latest deben estar publicadas en Docker Hub.
